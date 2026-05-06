@@ -44,6 +44,14 @@
         "UV_LINK_MODE": "copy",
         "UV_PROJECT_ENVIRONMENT": "${containerWorkspaceFolder}/.venv"
     },
+    "forwardPorts": [8501],
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit (geochem-std)",
+            "onAutoForward": "notify",
+            "protocol": "http"
+        }
+    },
     "updateRemoteUserUID": true,
     "postCreateCommand": "sudo chown -R vscode:vscode /workspaces && bash -lc \"tr -d '\\r' < .devcontainer/setup_uv.sh | bash && tr -d '\\r' < .devcontainer/setup_codex.sh | bash\"", // Fix permissions then setup uv environment and codex
     "postStartCommand": "bash -lc \"uv run pre-commit install && tr -d '\\r' < .devcontainer/setup_starship.sh | bash\"", // Install pre-commit hooks and setup starship prompt
